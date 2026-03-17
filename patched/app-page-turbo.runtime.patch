@@ -1,0 +1,211 @@
+--- patched/app-page-turbo.runtime.orig.js	2026-03-16 16:53:50
++++ patched/app-page-turbo.runtime.patched.js	2026-03-16 15:02:16
+@@ -16380,53 +16380,6 @@
+             ping: function () {
+               return eO(e, o);
+             },
+-            toJSON: function (t, r) {
+-              eT += t.length;
+-              var n = o.keyPath,
+-                a = o.implicitSlot;
+-              try {
+-                var i = eF(e, o, this, t, r);
+-              } catch (l) {
+-                if (
+-                  ((t =
+-                    "object" == typeof (t = o.model) &&
+-                    null !== t &&
+-                    (t.$$typeof === u || t.$$typeof === g)),
+-                  12 === e.status)
+-                )
+-                  ((o.status = 3),
+-                    21 === e.type
+-                      ? ((n = e.nextChunkId++), (i = n = t ? eI(n) : e$(n)))
+-                      : ((n = e.fatalError), (i = t ? eI(n) : e$(n))));
+-                else if (
+-                  "object" == typeof (r = l === Y ? Z() : l) &&
+-                  null !== r &&
+-                  "function" == typeof r.then
+-                ) {
+-                  var s = (i = ej(
+-                    e,
+-                    o.model,
+-                    o.keyPath,
+-                    o.implicitSlot,
+-                    o.formatContext,
+-                    e.abortableTasks,
+-                  )).ping;
+-                  (r.then(s, s),
+-                    (i.thenableState = en()),
+-                    (o.keyPath = n),
+-                    (o.implicitSlot = a),
+-                    (i = t ? eI(i.id) : e$(i.id)));
+-                } else
+-                  ((o.keyPath = n),
+-                    (o.implicitSlot = a),
+-                    e.pendingChunks++,
+-                    (n = e.nextChunkId++),
+-                    (a = eH(e, r, o)),
+-                    eq(e, n, a),
+-                    (i = t ? eI(n) : e$(n)));
+-              }
+-              return i;
+-            },
+             thenableState: null,
+           };
+           return (i.add(o), o);
+@@ -17124,11 +17077,153 @@
+                                     ? ez(e, n, "m", r, !1)
+                                     : r instanceof DataView
+                                       ? ez(e, n, "V", r, !1)
+-                                      : ((r = ev(r, t.toJSON)),
++                                      : ((r = ev(resolveModelNode(e, t, {"": r}, "", r))),
+                                         (t =
+                                           t.id.toString(16) + ":" + r + "\n"),
+                                         e.completedRegularChunks.push(t));
+         }
++        function resolveModelNode(request, task, parent, key, value) {
++          var jsonValue = value;
++          null !== value &&
++            "object" === typeof value &&
++            "function" === typeof value.toJSON &&
++            (jsonValue = value.toJSON(key));
++          eT += key.length;
++          value = task.keyPath;
++          var prevImplicitSlot = task.implicitSlot;
++          try {
++            var JSCompiler_inline_result = eF(
++              request,
++              task,
++              parent,
++              key,
++              jsonValue
++            );
++          } catch (thrownValue) {
++            if (
++              ((parent = task.model),
++              (parent =
++                "object" === typeof parent &&
++                null !== parent &&
++                (parent.$$typeof === u ||
++                  parent.$$typeof === g)),
++              12 === request.status)
++            )
++              (task.status = 3),
++                21 === request.type
++                  ? ((value = request.nextChunkId++),
++                    (value = parent
++                      ? eI(value)
++                      : e$(value)),
++                    (JSCompiler_inline_result = value))
++                  : ((value = request.fatalError),
++                    (JSCompiler_inline_result = parent
++                      ? eI(value)
++                      : e$(value)));
++            else if (
++              ((jsonValue =
++                thrownValue === Y
++                  ? Z()
++                  : thrownValue),
++              "object" === typeof jsonValue &&
++                null !== jsonValue &&
++                "function" === typeof jsonValue.then)
++            ) {
++              JSCompiler_inline_result = ej(
++                request,
++                task.model,
++                task.keyPath,
++                task.implicitSlot,
++                task.formatContext,
++                request.abortableTasks
++              );
++              var ping = JSCompiler_inline_result.ping;
++              jsonValue.then(ping, ping);
++              JSCompiler_inline_result.thenableState =
++                en();
++              task.keyPath = value;
++              task.implicitSlot = prevImplicitSlot;
++              JSCompiler_inline_result = parent
++                ? eI(JSCompiler_inline_result.id)
++                : e$(JSCompiler_inline_result.id);
++            } else
++              (task.keyPath = value),
++                (task.implicitSlot = prevImplicitSlot),
++                request.pendingChunks++,
++                (value = request.nextChunkId++),
++                (prevImplicitSlot = eH(request, jsonValue, task)),
++                eq(request, value, prevImplicitSlot),
++                (JSCompiler_inline_result = parent
++                  ? eI(value)
++                  : e$(value));
++          }
++          value = JSCompiler_inline_result;
++          if (null === value || "object" !== typeof value) return value;
++          if (Array.isArray(value)) {
++            var resolvedArray = Array(value.length);
++            prevImplicitSlot = !1;
++            parent = !("" === key || "children" === key);
++            for (key = 0; key < value.length; key++)
++              if (
++                ((resolvedArray[key] = resolveModelNode(
++                  request,
++                  task,
++                  value,
++                  "" + key,
++                  value[key]
++                )),
++                3200 < eT &&
++                  key + 1 < value.length &&
++                  (parent ||
++                    (0 === value.length
++                      ? (prevImplicitSlot = !1)
++                      : ((prevImplicitSlot = value[0]),
++                        (prevImplicitSlot =
++                          "$" === prevImplicitSlot ||
++                          prevImplicitSlot === u
++                            ? !1
++                            : "string" === typeof prevImplicitSlot
++                              ? "$" === prevImplicitSlot[0]
++                              : "object" === typeof prevImplicitSlot &&
++                                  null !== prevImplicitSlot
++                                ? Array.isArray(prevImplicitSlot)
++                                  ? "$" === prevImplicitSlot[0] ||
++                                    prevImplicitSlot[0] === u
++                                  : prevImplicitSlot.$$typeof === u ||
++                                    prevImplicitSlot.$$typeof === g ||
++                                    "function" === typeof prevImplicitSlot.then
++                                : !1)),
++                    (parent = !0)),
++                  prevImplicitSlot))
++              ) {
++                value = value.slice(key + 1);
++                task = ej(
++                  request,
++                  value,
++                  task.keyPath,
++                  task.implicitSlot,
++                  task.formatContext,
++                  request.abortableTasks
++                );
++                eO(request, task);
++                resolvedArray[key + 1] = eI(task.id);
++                resolvedArray.length = key + 2;
++                break;
++              }
++            return resolvedArray;
++          }
++          key = Object.create(null);
++          for (resolvedArray in value)
++            hasOwnProperty.call(value, resolvedArray) &&
++              (key[resolvedArray] = resolveModelNode(
++                request,
++                task,
++                value,
++                resolvedArray,
++                value[resolvedArray]
++              ));
++          return key;
++        }
+         function eW(e, t, r) {
+           ((t.status = 4),
+             (r = eH(e, r, t)),

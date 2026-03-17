@@ -1,0 +1,21 @@
+{
+  "name": "rsc-array-continuations",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "build:patched": "next build && cp patched/app-page-turbo.runtime.patched.js .next/standalone/node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js",
+    "deploy:orig": "npx vercel build --prod && npx vercel deploy --prod",
+    "deploy:patched": "npx vercel build --prod && npm run patch && npx vercel deploy --prod",
+    "patch": "find .vercel -type f -name '*.json' -print0 | LC_ALL=C xargs -0 sed -i '' 's|: \"node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js\"|: \"patched/app-page-turbo.runtime.patched.js\"|g'"
+  },
+  "dependencies": {
+    "next": "16.2.0-canary.100"
+  },
+  "devDependencies": {
+    "@types/node": "25.5.0",
+    "@types/react": "^19.2.14",
+    "typescript": "^5.9.3"
+  }
+}
